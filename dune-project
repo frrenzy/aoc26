@@ -1,0 +1,20 @@
+(lang dune 3.25)
+
+(name aoc26)
+
+(generate_opam_files true)
+
+(source
+ (github frrenzy/aoc26))
+
+(authors "Author Name <author@example.com>")
+
+(package
+ (name aoc26)
+ (synopsis "A short synopsis")
+ (description "A longer description")
+ (depends ocaml)
+ (tags
+  ("add topics" "to describe" your project)))
+
+; See the complete stanza docs at https://dune.readthedocs.io/en/stable/reference/dune-project/index.html

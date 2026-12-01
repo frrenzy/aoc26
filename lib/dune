@@ -1,0 +1,4 @@
+(library
+ (name advent)
+ (modules file utils lists fun task one)
+ (libraries str ezcurl))
