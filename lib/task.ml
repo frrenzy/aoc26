@@ -4,10 +4,11 @@ let cookie () =
   | None -> failwith "No AOC_COOKIE_2026 env var"
 
 let get_task year number =
-  let url =
+  let base_url =
     "https://adventofcode.com/" ^ string_of_int year ^ "/day/"
-    ^ string_of_int number ^ "/input"
+    ^ string_of_int number
   in
+  let url = base_url ^ "/input" in
   let headers =
     [
       ( "accept",
@@ -18,7 +19,7 @@ let get_task year number =
       ("Cookie", cookie ());
       ("pragma", "no-cache");
       ("priority", "u=0, i");
-      ("referer", "https://adventofcode.com/2026/day/1");
+      ("referer", base_url);
       ("sec-ch-ua", "\"Not?A_Brand\";v=\"24\", \"Chromium\";v=\"152\"");
       ("sec-ch-ua-mobile", "?0");
       ("sec-ch-ua-platform", "\"macOS\"");

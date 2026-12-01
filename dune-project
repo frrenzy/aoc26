@@ -7,14 +7,13 @@
 (source
  (github frrenzy/aoc26))
 
-(authors "Author Name <author@example.com>")
+(authors "frrenzy")
 
 (package
  (name aoc26)
- (synopsis "A short synopsis")
- (description "A longer description")
- (depends ocaml)
- (tags
-  ("add topics" "to describe" your project)))
+ (synopsis "Advent of Code 2026")
+ (description "Advent of Code 2026. Pure OCaml")
+ (allow_empty)
+ (depends ocaml cmdliner ezcurl))
 
 ; See the complete stanza docs at https://dune.readthedocs.io/en/stable/reference/dune-project/index.html

@@ -1,4 +1,4 @@
 (library
  (name advent)
- (modules file utils lists fun task one)
- (libraries str ezcurl))
+ (modules file utils lists fun task cmd_run one)
+ (libraries str ezcurl cmdliner))
