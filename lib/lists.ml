@@ -23,10 +23,10 @@ let print_pair p =
   print_int @@ snd p;
   print_newline ()
 
-let rec get ls index =
+let rec get index ls =
   match index with
   | 0 -> List.hd ls
-  | a when a > 0 -> get (List.tl ls) (a - 1)
+  | a when a > 0 -> get (a - 1) (List.tl ls)
   | _ -> failwith "negative index"
 
 let range a b =
@@ -78,3 +78,8 @@ let transpose m =
   List.init
     (List.length @@ List.hd m)
     (fun i -> List.map (fun l -> List.nth l i) m)
+
+let max comparator ls =
+  List.fold_left
+    (fun m cur -> match comparator m cur with a when a >= 0 -> m | _ -> cur)
+    (List.hd ls) ls

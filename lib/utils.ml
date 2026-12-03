@@ -48,3 +48,9 @@ let int_of_hex s =
 
 let half a = a / 2
 let double = ( * ) 2
+
+class virtual solver (lines : string list) =
+  object
+    method virtual first : unit -> int
+    method virtual second : unit -> int
+  end

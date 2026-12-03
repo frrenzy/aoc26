@@ -1,10 +1,11 @@
 open Cmdliner
 open Cmdliner.Term.Syntax
+open Common
 
-let get_task number =
+let get_task year day =
   let base_url =
     "https://adventofcode.com/" ^ string_of_int year ^ "/day/"
-    ^ string_of_int number
+    ^ string_of_int day
   in
   let url = base_url ^ "/input" in
   let headers =
@@ -14,7 +15,7 @@ let get_task number =
       );
       ("accept-language", "en-US,en;q=0.9,ru;q=0.8");
       ("cache-control", "no-cache");
-      ("Cookie", cookie ());
+      ("Cookie", Auth.cookie ());
       ("pragma", "no-cache");
       ("priority", "u=0, i");
       ("referer", base_url);
@@ -35,6 +36,15 @@ let get_task number =
   let content =
     match res with Ok c -> String.trim c.body | Error (_, s) -> failwith s
   in
-  Out_channel.with_open_text (Utils.file_name number false) (fun chan ->
+  Out_channel.with_open_text (Utils.file_name day false) (fun chan ->
       Printf.fprintf chan "%s" content);
   Cmd.Exit.ok
+
+let cmd =
+  let doc = "Get task file" in
+  let description =
+    "Downloads test input. Needs AOC_COOKIE_2026 env var with Advent of Code \
+     auth cookie. Input will be stored in ./inputs/$(i,DAY).txt"
+  in
+  let man = [ `S Manpage.s_description; `P description ] in
+  Subcmd.make "get" ~doc ~man Subterm.(const get_task $ year $ day)

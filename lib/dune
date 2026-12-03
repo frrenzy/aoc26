@@ -1,4 +1,5 @@
 (library
  (name advent)
- (modules file utils lists fun task cmd_run one)
- (libraries str ezcurl cmdliner))
+ (libraries str ezcurl cmdliner lambdasoup))
+
+(include_subdirs qualified)
