@@ -8,6 +8,7 @@ let runner =
       function
       | 1 -> new One.answer lines
       | 2 -> new Two.answer lines
+      | 4 -> new Four.answer lines
       | _ -> failwith "no such task"
 
     method run year day is_test =

@@ -44,7 +44,8 @@ let to_pairs l =
 
 let sum = List.fold_left ( + ) 0
 let product = List.fold_left ( * ) 1
-let print l sep = List.map string_of_int l |> String.concat sep |> print_endline
+let print sep l = List.map string_of_int l |> String.concat sep |> print_endline
+let of_string l = List.of_seq @@ String.to_seq l
 
 let rec slice_from pos l =
   match (l, pos) with
@@ -83,3 +84,8 @@ let max comparator ls =
   List.fold_left
     (fun m cur -> match comparator m cur with a when a >= 0 -> m | _ -> cur)
     (List.hd ls) ls
+
+let every f ls = ls |> List.partition f |> snd |> List.length |> ( = ) 0
+
+let rec pad e w ls =
+  match List.length ls with w' when w = w' -> ls | w' -> pad e w (e :: ls)
