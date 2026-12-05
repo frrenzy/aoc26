@@ -9,6 +9,7 @@ let runner =
       | 1 -> new One.answer lines
       | 2 -> new Two.answer lines
       | 4 -> new Four.answer lines
+      | 5 -> new Five.answer lines
       | _ -> failwith "no such task"
 
     method run year day is_test =
